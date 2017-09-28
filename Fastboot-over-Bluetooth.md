@@ -11,3 +11,9 @@ Fastboot over Bluetooth uses the RFCOMM Bluetooth Protocol, as it is widely supp
 
 # Communication Protocol
 Once a connection is established, the standard fastboot protocol is used to communicate with the device.
+
+# Fastboot Variables
+There are no extra fastboot variables at this time.
+
+# Fastboot Commands
+There are no extra fastboot commands at this time.
