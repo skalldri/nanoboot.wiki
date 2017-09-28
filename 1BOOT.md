@@ -13,7 +13,7 @@ The addresses of the 2BOOT slots and the size of the 2BOOT slots are defined whe
 1BOOT supports different sized 2BOOT slots to support microcontrollers which have different sector sizes at the start of flash.
 
 # Integrity Check
-The integrity check used to verify the integrity of a 2BOOT slot is a CRC32. Unlike 2BOOT, which supports an extensible integrity check mechanism, 1BOOT can only perform CRC32 checks. The image size and CRC32 result is stored in the metadata header.
+The integrity check used to verify the integrity of a 2BOOT slot is a CRC32. Unlike 2BOOT, which supports an extensible integrity check mechanism, 1BOOT can only perform CRC32 checks. The image size and CRC32 result is stored in the [[metadata header|2BOOT Image Format]].
 
 # 2BOOT Version Checks
 The 2BOOT version is stored in the metadata header.
