@@ -20,8 +20,19 @@ Another compatibility option. DATA CHUNK 1 builds padding into the design of the
 # Metadata Header
 The metadata header must always be the first entry in an image. It contains data about the image that is needed to locate the other sectors, as well as the CRC32 for the image.
 
-    [      DATA CHUNK 0    ]
-    [      DATA CHUNK 0    ]
-    [      DATA CHUNK 0    ]
-    [      DATA CHUNK 0    ]
-    [      DATA CHUNK 0    ]
+At the time of writing, this is the layout of the metadata header. Each block is a UINT32
+
+    [        CRC32         ]
+    [   2BOOT IMAGE SIZE   ]
+    [    MAJOR VERSION     ]
+    [    MINOR VERSION     ]
+    [      REVISION        ]
+    [  DC0 START ADDRESS   ]
+    [      DC0 SIZE        ]
+    [  IVT START ADDRESS   ]
+    [      IVT SIZE        ]
+    [  DC1 START ADDRESS   ]
+    [      DC1 SIZE        ]
+    [  APP START ADDRESS   ]
+    [      APP SIZE        ]
+    [    RESERVED x19      ]
