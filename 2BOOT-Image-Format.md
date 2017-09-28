@@ -1,0 +1,27 @@
+2BOOT Images (.2BOOT files) are binary image files which can be written to devices to update the 2BOOT image in flash.
+
+# Image Layout
+2BOOT images must be valid applications on the target platform. To enable maximum compatibility, 2BOOT images contain a number of sectors:
+
+    [    METADATA HEADER   ]
+    [      DATA CHUNK 0    ]
+    [INTERRUPT VECTOR TABLE]
+    [      DATA CHUNK 1    ]
+    [   2BOOT APPLICATION  ]
+
+DATA CHUNK 0 and DATA CHUNK 1 are optional chunks, and can be omitted if unused. But why do these chunks exist at all?
+
+# DATA CHUNK 0 (DC0)
+Many ARM processors require that the Interrupt Vector Table be located in a memory location with particular alignment. By adding an optional data chunk between the metadata header and the IVT, we allow 2BOOT images to specify their own padding / alignment, and most importantly, we allow them to store potentially useful data in those sectors. DATA CHUNK 0 is optional.
+
+# DATA CHUNK 1 (DC1)
+Another compatibility option. DATA CHUNK 1 builds padding into the design of the image format. Adding an extra DATA CHUNK after the IVT ensures that if, for some reason, DATA CHUNK 0 cannot be used on a particular platform, DATA CHUNK 1 is available as extra storage space. Like DATA CHUNK 0, DATA CHUNK 1 is optional.
+
+# Metadata Header
+The metadata header must always be the first entry in an image. It contains data about the image that is needed to locate the other sectors, as well as the CRC32 for the image.
+
+    [      DATA CHUNK 0    ]
+    [      DATA CHUNK 0    ]
+    [      DATA CHUNK 0    ]
+    [      DATA CHUNK 0    ]
+    [      DATA CHUNK 0    ]
