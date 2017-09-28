@@ -2,7 +2,7 @@
 This page represents a proposed design for a Fastboot-over-Bluetooth protocol. It is not an official Fastboot implementation, and is not officially supported by any Fastboot client.
 
 # Fastboot Protocol
-The original fastboot protocol is defined [here|https://android.googlesource.com/platform/system/core/+/master/fastboot]. The original implementation supports TCP/IP, UDP/IP, and USB.
+The original fastboot protocol is defined [here](https://android.googlesource.com/platform/system/core/+/master/fastboot). The original implementation supports TCP/IP, UDP/IP, and USB.
 
 Fastboot over Bluetooth is designed to imitate the Fastboot over USB protocol.
 
