@@ -20,3 +20,17 @@ The 2BOOT version is stored in the metadata header.
 
 # Slot Selection Logic
 1BOOT uses the following method to select a slot:
+
+    IF VALID(SLOT1) OR VALID(SLOT2)
+        IF VERSION(SLOT1) >= VERSION(SLOT2)
+            BOOT(SLOT1)
+        ELSE
+            BOOT(SLOT2)
+        ENDIF
+    ELSEIF VALID(SLOT1)
+        BOOT(SLOT1)
+    ELSEIF VALID(SLOT2)
+        BOOT(SLOT2)
+    ELSE
+        HCF()
+    ENDIF
