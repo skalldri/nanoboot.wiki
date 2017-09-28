@@ -36,3 +36,5 @@ At the time of writing, this is the layout of the metadata header. Each block is
     [  APP START ADDRESS   ]
     [      APP SIZE        ]
     [    RESERVED x19      ]
+
+The metadata header is a 128 byte block reserved for 2BOOT use. Data specific to a single implementation of 2BOOT should not be placed in the metadata header: instead, it should be placed in DC0, DC1, or a custom data structure in the application.
