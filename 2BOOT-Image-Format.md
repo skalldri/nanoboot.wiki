@@ -35,12 +35,19 @@ At the time of writing, this is the layout of the metadata header. Each block is
     [      DC1 SIZE        ]
     [  APP START ADDRESS   ]
     [      APP SIZE        ]
-    [    RESERVED x19      ]
+    [   APP ENTRY POINT    ]
+    [    RESERVED x18      ]
 
 The metadata header is a 128 byte block reserved for 2BOOT use. Data specific to a single implementation of 2BOOT should not be placed in the metadata header: instead, it should be placed in DC0, DC1, or a custom data structure in the application.
+
+# Image Size
+Image sizes must be a multiple of 4 bytes. If an image compiles to a non-multiple of 4 bytes, 0x00's must be appended to the image to round up to a multiple of 4 bytes.
 
 # CRC32
 The CRC32 is the first 4 bytes of the image. It is followed by 4 bytes which describe the image size.
 The CRC32 is run over all bytes of the image, excluding the first 4 bytes. During compilation, the first 4 bytes of the image must be reserved. They can be filled with any value. After the binary file has been produced, 2BOOT images CRC'd starting at the 5th byte. If the binary output file were represented as an array BYTE[], the CRC would start at BYTE[4] and continue until BYTE[BYTE.Length() - 1]. That CRC32 value is then written into the first 4 bytes of the image to produce a valid .2BOOT file.
 
 The image size is already correct, because the CRC32 is not appended to the image but is already part of the image as a reserved section during compile time.
+
+# App Entry Point
+The App Entry Point must be a multiple of 4 bytes.
