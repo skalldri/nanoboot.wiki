@@ -7,7 +7,7 @@ nanoboot images must be valid applications on the target platform. To enable max
     [      DATA CHUNK 0    ]
     [INTERRUPT VECTOR TABLE]
     [      DATA CHUNK 1    ]
-    [   2BOOT APPLICATION  ]
+    [     APPLICATION      ]
 
 DATA CHUNK 0 and DATA CHUNK 1 are optional chunks, and can be omitted if unused. But why do these chunks exist at all?
 
@@ -24,7 +24,7 @@ At the time of writing, this is the layout of the metadata header. Each block is
 
     [        CRC32         ]
     [ PLATFORM ID + SECTOR ]
-    [   2BOOT IMAGE SIZE   ]
+    [      IMAGE SIZE      ]
     [    MAJOR VERSION     ]
     [    MINOR VERSION     ]
     [      REVISION        ]
@@ -42,7 +42,7 @@ At the time of writing, this is the layout of the metadata header. Each block is
 The metadata header is a 128 byte block reserved for nanoboot use. Data specific to a single implementation of nanoboot should not be placed in the metadata header: instead, it should be placed in DC0, DC1, or a custom data structure in the application.
 
 # Image Size
-Image sizes must be a multiple of 4 bytes. If an image compiles to a non-multiple of 4 bytes, 0x00's must be appended to the image to round up to a multiple of 4 bytes.
+Image sizes must be a multiple of 4 bytes. If an image compiles to a non-multiple of 4 bytes, 0x00's must be appended to the image to round up to a multiple of 4 bytes. Image size does not include the metadata header.
 
 # CRC32
 The CRC32 is the first 4 bytes of the image. It is followed by 4 bytes which describe the image size.
