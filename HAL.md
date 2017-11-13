@@ -1,4 +1,4 @@
-The hardware abstraction layer is key to allowing nanoboot to operate on multiple platforms. Each MCU implements an implementation of the HAL.
+The hardware abstraction layer is key to allowing nanoboot to operate on multiple platforms. Each MCU port implements the HAL.
 
 The HAL is split into two parts: <HAL object>_base, which is defined by the core nanoboot code, and <HAL object>_impl, which is defined as part of the chip-specific HAL.
 
