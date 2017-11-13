@@ -23,6 +23,7 @@ The metadata header must always be the first entry in an image. It contains data
 At the time of writing, this is the layout of the metadata header. Each block is a UINT32
 
     [        CRC32         ]
+    [      PLATFORM ID     ]
     [   2BOOT IMAGE SIZE   ]
     [    MAJOR VERSION     ]
     [    MINOR VERSION     ]
@@ -36,7 +37,7 @@ At the time of writing, this is the layout of the metadata header. Each block is
     [  APP START ADDRESS   ]
     [      APP SIZE        ]
     [   APP ENTRY POINT    ]
-    [    RESERVED x18      ]
+    [    RESERVED x17      ]
 
 The metadata header is a 128 byte block reserved for 2BOOT use. Data specific to a single implementation of 2BOOT should not be placed in the metadata header: instead, it should be placed in DC0, DC1, or a custom data structure in the application.
 
@@ -48,6 +49,9 @@ The CRC32 is the first 4 bytes of the image. It is followed by 4 bytes which des
 The CRC32 is run over all bytes of the image, excluding the first 4 bytes. During compilation, the first 4 bytes of the image must be reserved. They can be filled with any value. After the binary file has been produced, 2BOOT images CRC'd starting at the 5th byte. If the binary output file were represented as an array BYTE[], the CRC would start at BYTE[4] and continue until BYTE[BYTE.Length() - 1]. That CRC32 value is then written into the first 4 bytes of the image to produce a valid .2BOOT file.
 
 The image size is already correct, because the CRC32 is not appended to the image but is already part of the image as a reserved section during compile time.
+
+# Platform ID
+The Platform ID is a 32-bit integer which uniquely identifies the MCU that a 2BOOT image is intended for. All nanoboot components have a compile-time definition identifying the correct platform ID. 1BOOT and 2BOOT will reject application and 2BOOT images with incorrect platform IDs. If somehow an image for an incorrect platform is loaded into the scratch sector, the platform ID is intended to detect that an otherwise valid image is invalid on this platform.
 
 # App Entry Point
 The App Entry Point must be a multiple of 4 bytes.
