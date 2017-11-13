@@ -6,6 +6,34 @@ The CMake toolchains needs to define:
 - A set of device-specific includes and C/C++ files that come from BSP provided by the vendor
 - The path to the board-specific implementation of the nanoboot HAL for this board
 
+## Directory structure
+The CMake files used by nanoboot are structured to enable quick porting of new MCUs to the project.
+
+    /NANOBOOT_ROOT/
+                   build/
+                   code/
+                        1BOOT/
+                                CMakeLists.txt
+                        2BOOT/
+                                CMakeLists.txt
+                        testapp/
+                                CMakeLists.txt
+                   toolchain/
+                             arch/
+                                  <host OS>-<host CPU>-<compiler>.cmake
+                             mcu/
+                                  <mcu name>/
+                                              <mcu name>.cmake
+                                              1BOOT.cmake
+                                              2BOOT.cmake
+                                              testapp.cmake
+
+The build/ folder contains files used by CMake after generating the project specifically for a particular MCU. Do not edit these files by hand.
+
+The toolchain/ folder contains the CMake files used by the rest of the project. Under the arch/ folder, we have CMake files that are included as part of the toolchain. These are second-level toolchain files that are included by one of the top-level toolchain files. The top-level toolchain files are always MCU specific, and reside under toolchain/mcu.
+
+In toolchain/mcu, there are folders for each MCU that nanoboot supports. Inside each MCU folder, there is a mandatory <mcu name>.cmake file. This file is used as the top level toolchain file: when Register-BuildEnvironment runs cmake.exe to generate the build/ folder, this file will be passed in on the command line as the DCMAKE_TOOLCHAIN_FILE option. Register-BuildEnvironment automatically detects supported MCUs by searching the toolchain/mcu folder for valid <mcu>/<mcu>.cmake files.
+
 ## Toolchains
 CMake Toolchains are a set of directives that instruct CMake how to find the compiler. Toolchains are consumed when generating the contents of the ./build folder. In the nanoboot build system, the contents of the ./build folder are created when you call Register-BuildEnvironment. The target MCU is selected at this time, and based on the selected MCU a top-level MCU-specific Toolchain file is selected.
 
