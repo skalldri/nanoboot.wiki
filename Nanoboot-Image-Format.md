@@ -25,6 +25,7 @@ At the time of writing, this is the layout of the metadata header. Each block is
     [        CRC32         ]
     [      IMAGE SIZE      ]
     [ PLATFORM ID + SECTOR ]
+    [     MAGIC NUMBER     ]
     [    MAJOR VERSION     ]
     [    MINOR VERSION     ]
     [      REVISION        ]
@@ -72,6 +73,11 @@ The sector is a 4-bit identifier which indicates which part of nanoboot the imag
 | 2BOOT | 0x2 |
 | Application | 0x3 |
 | Reserved, invalid | 0xF |
+
+# Magic Number
+This magic number is a fixed, constant value across all nanoboot images. It's used to quickly check if a sector of flash might contain a valid nanoboot image: if this magic number is present, a full CRC / metadata validation will be run. If this value is not present, a nanoboot image is considered invalid.
+
+The magic word is 0x4E414E4F, which is "NANO" in ASCII.
 
 # App Entry Point
 The App Entry Point must be a multiple of 4 bytes.
