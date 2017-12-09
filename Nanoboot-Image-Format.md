@@ -23,8 +23,8 @@ The metadata header must always be the first entry in an image. It contains data
 At the time of writing, this is the layout of the metadata header. Each block is a UINT32
 
     [        CRC32         ]
-    [ PLATFORM ID + SECTOR ]
     [      IMAGE SIZE      ]
+    [ PLATFORM ID + SECTOR ]
     [    MAJOR VERSION     ]
     [    MINOR VERSION     ]
     [      REVISION        ]
@@ -41,14 +41,14 @@ At the time of writing, this is the layout of the metadata header. Each block is
 
 The metadata header is a 128 byte block reserved for nanoboot use. Data specific to a single implementation of nanoboot should not be placed in the metadata header: instead, it should be placed in DC0, DC1, or a custom data structure in the application.
 
-# Image Size
-Image sizes must be a multiple of 4 bytes. If an image compiles to a non-multiple of 4 bytes, 0x00's must be appended to the image to round up to a multiple of 4 bytes. Image size does not include the metadata header.
-
 # CRC32
 The CRC32 is the first 4 bytes of the image. It is followed by 4 bytes which describe the image size.
 The CRC32 is run over all bytes of the image, excluding the first 4 bytes. During compilation, the first 4 bytes of the image must be reserved. They can be filled with any value. After the binary file has been produced, nanoboot images are CRC'd starting with the 5th byte. If the binary output file were represented as an array BYTE[], the CRC would start at BYTE[4] and continue until BYTE[BYTE.Length() - 1]. That CRC32 value is then written into the first 4 bytes of the image to produce a valid .ni file.
 
 The image size is already correct, because the CRC32 is not appended to the image but is already part of the image as a reserved section during compile time.
+
+# Image Size
+Image sizes must be a multiple of 4 bytes. If an image compiles to a non-multiple of 4 bytes, 0x00's must be appended to the image to round up to a multiple of 4 bytes. Image size includes the metadata header (this means the minimum value for Image Size is 128).
 
 # Platform ID + Sector
 The Platform ID is a 28-bit integer which uniquely identifies the MCU that a nanoboot image is intended for. All nanoboot components have a compile-time definition identifying the correct platform ID. 1BOOT and 2BOOT will reject application and 2BOOT images with incorrect platform IDs. If somehow an image for an incorrect platform is loaded into the scratch sector, the platform ID is intended to detect that an otherwise valid image is invalid on this platform.
